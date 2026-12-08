@@ -1,0 +1,74 @@
+{
+  "format": "candileja-fixture",
+  "version": 1,
+  "profile": {
+    "manufacturer": "Generic",
+    "model": "RGBAUV 9ch",
+    "footprint": 9,
+    "channels": [
+      {
+        "attribute": "dimmer",
+        "offset": 0,
+        "resolution": 8,
+        "default": 0,
+        "highlight": 1
+      },
+      {
+        "attribute": "red",
+        "offset": 1,
+        "resolution": 8,
+        "default": 0,
+        "highlight": 1
+      },
+      {
+        "attribute": "green",
+        "offset": 2,
+        "resolution": 8,
+        "default": 0,
+        "highlight": 1
+      },
+      {
+        "attribute": "blue",
+        "offset": 3,
+        "resolution": 8,
+        "default": 0,
+        "highlight": 1
+      },
+      {
+        "attribute": "amber",
+        "offset": 4,
+        "resolution": 8,
+        "default": 0,
+        "highlight": 1
+      },
+      {
+        "attribute": "uv",
+        "offset": 5,
+        "resolution": 8,
+        "default": 0,
+        "highlight": 1
+      },
+      {
+        "attribute": "shutter",
+        "offset": 6,
+        "resolution": 8,
+        "default": 0,
+        "highlight": 0
+      },
+      {
+        "attribute": "colorwheel",
+        "offset": 7,
+        "resolution": 8,
+        "default": 0,
+        "highlight": 0
+      },
+      {
+        "attribute": "speed",
+        "offset": 8,
+        "resolution": 8,
+        "default": 0,
+        "highlight": 0
+      }
+    ]
+  }
+}

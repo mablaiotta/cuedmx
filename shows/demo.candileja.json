@@ -1,0 +1,311 @@
+{
+  "format": "candileja-show",
+  "version": 1,
+  "profiles": [
+    {
+      "manufacturer": "Generic",
+      "model": "Dimmer",
+      "footprint": 1,
+      "channels": [
+        {
+          "attribute": "dimmer",
+          "offset": 0,
+          "resolution": 8,
+          "default": 0,
+          "highlight": 1
+        }
+      ]
+    },
+    {
+      "manufacturer": "Generic",
+      "model": "RGBWAUV 10ch",
+      "footprint": 10,
+      "channels": [
+        {
+          "attribute": "red",
+          "offset": 0,
+          "resolution": 8,
+          "default": 0,
+          "highlight": 1
+        },
+        {
+          "attribute": "green",
+          "offset": 1,
+          "resolution": 8,
+          "default": 0,
+          "highlight": 1
+        },
+        {
+          "attribute": "blue",
+          "offset": 2,
+          "resolution": 8,
+          "default": 0,
+          "highlight": 1
+        },
+        {
+          "attribute": "white",
+          "offset": 3,
+          "resolution": 8,
+          "default": 0,
+          "highlight": 1
+        },
+        {
+          "attribute": "amber",
+          "offset": 4,
+          "resolution": 8,
+          "default": 0,
+          "highlight": 1
+        },
+        {
+          "attribute": "uv",
+          "offset": 5,
+          "resolution": 8,
+          "default": 0,
+          "highlight": 1
+        },
+        {
+          "attribute": "dimmer",
+          "offset": 6,
+          "resolution": 8,
+          "default": 0,
+          "highlight": 1
+        },
+        {
+          "attribute": "shutter",
+          "offset": 7,
+          "resolution": 8,
+          "default": 0,
+          "highlight": 0
+        },
+        {
+          "attribute": "colorwheel",
+          "offset": 8,
+          "resolution": 8,
+          "default": 0,
+          "highlight": 0
+        },
+        {
+          "attribute": "control",
+          "offset": 9,
+          "resolution": 8,
+          "default": 0,
+          "highlight": 0
+        }
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "id": 1,
+      "name": "Dimmer 1",
+      "profile": 0,
+      "universe": 0,
+      "dmx_address": 0
+    },
+    {
+      "id": 201,
+      "name": "PAR 1",
+      "profile": 1,
+      "universe": 0,
+      "dmx_address": 100
+    },
+    {
+      "id": 202,
+      "name": "PAR 2",
+      "profile": 1,
+      "universe": 0,
+      "dmx_address": 110
+    },
+    {
+      "id": 203,
+      "name": "PAR 3",
+      "profile": 1,
+      "universe": 0,
+      "dmx_address": 120
+    },
+    {
+      "id": 204,
+      "name": "PAR 4",
+      "profile": 1,
+      "universe": 0,
+      "dmx_address": 130
+    },
+    {
+      "id": 205,
+      "name": "PAR 5",
+      "profile": 1,
+      "universe": 0,
+      "dmx_address": 140
+    },
+    {
+      "id": 206,
+      "name": "PAR 6",
+      "profile": 1,
+      "universe": 0,
+      "dmx_address": 150
+    }
+  ],
+  "presets": [],
+  "cuelist": {
+    "cues": [
+      {
+        "number": 1,
+        "name": "Cue 1",
+        "fade_in": 3,
+        "fade_out": 0,
+        "delay": 0,
+        "trigger": "Go",
+        "values": [
+          {
+            "fixture": 201,
+            "attributes": {
+              "dimmer": {
+                "value": 1
+              },
+              "red": {
+                "value": 1
+              },
+              "green": {
+                "value": 0
+              },
+              "blue": {
+                "value": 0
+              },
+              "white": {
+                "value": 0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "name": "Cue 2",
+        "fade_in": 3,
+        "fade_out": 3,
+        "delay": 0,
+        "trigger": "Follow",
+        "values": [
+          {
+            "fixture": 201,
+            "attributes": {
+              "dimmer": {
+                "value": 1
+              },
+              "red": {
+                "value": 1
+              },
+              "green": {
+                "value": 0
+              },
+              "blue": {
+                "value": 0
+              },
+              "white": {
+                "value": 0
+              }
+            }
+          },
+          {
+            "fixture": 203,
+            "attributes": {
+              "dimmer": {
+                "value": 0.519999981
+              },
+              "red": {
+                "value": 1
+              },
+              "green": {
+                "value": 1
+              },
+              "blue": {
+                "value": 0
+              },
+              "white": {
+                "value": 0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "name": "Cue 3",
+        "fade_in": 3,
+        "fade_out": 3,
+        "delay": 0,
+        "trigger": "Go",
+        "values": [
+          {
+            "fixture": 201,
+            "attributes": {
+              "dimmer": {
+                "value": 1
+              },
+              "red": {
+                "value": 1
+              },
+              "green": {
+                "value": 0
+              },
+              "blue": {
+                "value": 0
+              },
+              "white": {
+                "value": 0
+              }
+            }
+          },
+          {
+            "fixture": 203,
+            "attributes": {
+              "dimmer": {
+                "value": 0.519999981
+              },
+              "red": {
+                "value": 0.600000024
+              },
+              "green": {
+                "value": 0.400000006
+              },
+              "blue": {
+                "value": 1
+              },
+              "white": {
+                "value": 0
+              }
+            }
+          },
+          {
+            "fixture": 205,
+            "attributes": {
+              "dimmer": {
+                "value": 1
+              }
+            }
+          },
+          {
+            "fixture": 206,
+            "attributes": {
+              "dimmer": {
+                "value": 1
+              },
+              "red": {
+                "value": 1
+              },
+              "green": {
+                "value": 0
+              },
+              "blue": {
+                "value": 1
+              },
+              "white": {
+                "value": 0
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

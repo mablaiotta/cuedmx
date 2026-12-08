@@ -1,0 +1,23 @@
+# Compilación y empaquetado
+build/
+build-win/
+build-win64/
+dist-win64/
+CueDMX_Windows/
+CueDMX_Linux/
+CueDMX_macOS/
+toolchain-mingw64.cmake
+
+# Editor y caché
+.cache/
+.vscode/
+
+# Datos y configuración local
+cuedmx-gui.ini
+config_local.json
+shows/.backup/
+
+# Secretos
+.env
+*.pem
+*.key

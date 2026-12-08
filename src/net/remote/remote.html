@@ -1,0 +1,133 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Matías Alejandro Blaiotta <contacto@matiasblaiotta.ar> -->
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0f14">
+<title>CueDMX Remote</title>
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<div id="offline" hidden>Sin conexión con CueDMX · reintentando…</div>
+<header id="top">
+  <div class="r1">
+    <span id="conn" title="Conexión"></span>
+    <b id="show">CueDMX</b>
+    <button id="bo" class="bo" type="button"><span class="fill"></span><span class="lbl">BLACKOUT</span></button>
+  </div>
+  <div class="r2">
+    <div class="cue"><small>CUE</small><b id="cue-num">—</b><span id="cue-name">&nbsp;</span></div>
+    <div class="cue next"><small>PRÓXIMO</small><b id="next-num">—</b><span id="next-name">&nbsp;</span></div>
+    <div class="chips"><span id="dmx" class="chip">DMX —</span><span id="execsel" class="chip dim">Ejec. 1</span></div>
+  </div>
+  <div class="bar"><i id="progress"></i></div>
+  <nav id="tabs">
+    <button data-view="layout" class="on">Layout</button>
+    <button data-view="cues">Cues</button>
+    <button data-view="faders">Faders</button>
+    <button data-view="buttons">Botones</button>
+    <button data-view="masters">Masters</button>
+    <button data-view="cmds">Comandos</button>
+  </nav>
+</header>
+
+<main>
+<section id="v-layout" class="view on">
+  <div class="tools">
+    <select id="lay-sel" aria-label="Layout"></select>
+    <button id="lay-fit" type="button">Fit</button>
+    <button id="lay-out" type="button">−</button>
+    <button id="lay-in" type="button">+</button>
+    <button id="lay-multi" type="button" class="tog">Múltiple</button>
+    <button id="lay-all" type="button">Todo</button>
+    <button id="lay-none" type="button">Limpiar selección</button>
+  </div>
+  <div id="lay-wrap"><canvas id="lay"></canvas></div>
+  <div id="lay-info">sin selección</div>
+  <div class="panel" id="lay-ctl">
+    <div class="dim-row">
+      <button data-at="0" type="button">0%</button><button data-at="50" type="button">50%</button><button data-at="100" type="button">100%</button>
+      <input type="range" id="lay-dim" min="0" max="100" value="0" aria-label="Dimmer"><output id="lay-dim-v">0%</output>
+    </div>
+    <div class="sw" id="swatches"></div>
+    <div class="row">
+      <label class="pick">Rueda de color <input type="color" id="lay-color" value="#ffffff"></label>
+      <button id="lay-hl" type="button" class="tog">Highlight</button>
+    </div>
+  </div>
+</section>
+
+<section id="v-cues" class="view">
+  <div class="tp">
+    <button id="back" type="button">ATRÁS</button>
+    <button id="pause" type="button">PAUSA</button>
+    <button id="go" type="button">GO</button>
+  </div>
+  <div class="tp2"><button id="goto" type="button" disabled>IR A CUE</button><span id="goto-hint" class="dim">toca un cue de la lista para elegirlo</span></div>
+  <div id="prompt" class="panel" hidden></div>
+  <div id="cuelist"></div>
+</section>
+
+<section id="v-faders" class="view">
+  <div class="nav" id="fd-nav"></div>
+  <div id="faders"></div>
+</section>
+
+<section id="v-buttons" class="view">
+  <div class="nav" id="bt-nav"></div>
+  <div id="btns"></div>
+</section>
+
+<section id="v-masters" class="view">
+  <div class="lockbar"><button id="lock" type="button" class="tog">🔒 Bloqueado · tocar para desbloquear</button><span id="lock-left" class="dim"></span></div>
+  <div class="panel m-gm">
+    <h2>Grand Master</h2>
+    <div class="mrow"><input type="range" id="gm" min="0" max="100" value="100" data-m><output id="gm-v">100%</output></div>
+  </div>
+  <div class="panel">
+    <h2>Masters especiales</h2>
+    <div class="mrow lab"><span>Prog Time</span><button id="pt-on" type="button" data-m class="tog">MANUAL</button><input type="range" id="pt" min="0" max="100" value="0" data-m><output id="pt-v">0.0 s</output></div>
+    <div class="mrow lab"><span>Exec Time</span><button id="et-on" type="button" data-m class="tog">MANUAL</button><input type="range" id="et" min="0" max="100" value="0" data-m><output id="et-v">0.0 s</output></div>
+    <div class="dim" id="rate-info"></div>
+  </div>
+  <div class="panel">
+    <h2>Velocidad (Speed Masters)</h2>
+    <div id="speeds"></div>
+  </div>
+  <div class="panel">
+    <h2>Emergencia</h2>
+    <button id="allstop" type="button" class="danger" data-m>ALL STOP · detener ejecutores y efectos</button>
+  </div>
+</section>
+
+<section id="v-cmds" class="view">
+  <div class="panel grp"><h2>Selección</h2><div class="grid" id="g-sel"></div></div>
+  <div class="panel grp"><h2>Intensidad y foco</h2><div class="grid" id="g-int"></div></div>
+  <div class="panel">
+    <h2>Línea de comandos</h2>
+    <form class="cmd" id="cmd-form"><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Fixture 1 Thru 4 At 50"><button type="submit">ENVIAR</button></form>
+    <details id="keypad"><summary>Teclado numérico</summary>
+      <div id="entry"><span id="entry-text">Fixture</span></div>
+      <div class="keys" id="keys"></div>
+    </details>
+    <div id="log"></div>
+  </div>
+  <div class="panel">
+    <h2>Ajustes del Remote</h2>
+    <label class="set">Protección del Blackout
+      <select id="safe"><option value="hold">Mantener pulsado 1 s</option><option value="confirm">Pulsar dos veces</option><option value="direct">Directo (sin protección)</option></select>
+    </label>
+  </div>
+  <footer>CueDMX · Suite Cue · © Matías Alejandro Blaiotta · GNU AGPLv3 · <a href="https://github.com/mablaiotta/cuedmx" target="_blank" rel="noopener">Código fuente</a></footer>
+</section>
+</main>
+<div id="toast" hidden></div>
+<script>
+@@JS@@
+</script>
+</body>
+</html>

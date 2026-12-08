@@ -1,0 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Matías Alejandro Blaiotta <contacto@matiasblaiotta.ar>
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// CueDMX - recursos de Windows: icono del ejecutable.
+// "GLFW_ICON" es el nombre que GLFW busca para el icono por defecto de sus ventanas.
+GLFW_ICON ICON "cuedmx.ico"

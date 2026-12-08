@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Matías Alejandro Blaiotta <contacto@matiasblaiotta.ar>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+[Desktop Entry]
+Type=Application
+Name=CueDMX
+Comment=Consola de Iluminación DMX
+Exec=cuedmx
+Icon=cuedmx
+Terminal=false
+Categories=AudioVideo;Utility;
+StartupWMClass=cuedmx

@@ -1,0 +1,81 @@
+{
+  "format": "candileja-fixture",
+  "version": 1,
+  "profile": {
+    "manufacturer": "Generic",
+    "model": "RGBWAUV 10ch",
+    "footprint": 10,
+    "channels": [
+      {
+        "attribute": "red",
+        "offset": 0,
+        "resolution": 8,
+        "default": 0,
+        "highlight": 1
+      },
+      {
+        "attribute": "green",
+        "offset": 1,
+        "resolution": 8,
+        "default": 0,
+        "highlight": 1
+      },
+      {
+        "attribute": "blue",
+        "offset": 2,
+        "resolution": 8,
+        "default": 0,
+        "highlight": 1
+      },
+      {
+        "attribute": "white",
+        "offset": 3,
+        "resolution": 8,
+        "default": 0,
+        "highlight": 1
+      },
+      {
+        "attribute": "amber",
+        "offset": 4,
+        "resolution": 8,
+        "default": 0,
+        "highlight": 1
+      },
+      {
+        "attribute": "uv",
+        "offset": 5,
+        "resolution": 8,
+        "default": 0,
+        "highlight": 1
+      },
+      {
+        "attribute": "dimmer",
+        "offset": 6,
+        "resolution": 8,
+        "default": 0,
+        "highlight": 1
+      },
+      {
+        "attribute": "shutter",
+        "offset": 7,
+        "resolution": 8,
+        "default": 0,
+        "highlight": 0
+      },
+      {
+        "attribute": "colorwheel",
+        "offset": 8,
+        "resolution": 8,
+        "default": 0,
+        "highlight": 0
+      },
+      {
+        "attribute": "control",
+        "offset": 9,
+        "resolution": 8,
+        "default": 0,
+        "highlight": 0
+      }
+    ]
+  }
+}

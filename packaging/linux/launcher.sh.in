@@ -1,0 +1,11 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Matías Alejandro Blaiotta <contacto@matiasblaiotta.ar>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# CueDMX - lanzador (@TOOL@). La app usa rutas relativas (fixtures/, shows/): se ejecuta desde un directorio de datos del usuario.
+here="$(dirname "$(readlink -f "$0")")"
+share="$here/../share/cuedmx"
+data="${XDG_DATA_HOME:-$HOME/.local/share}/cuedmx"
+mkdir -p "$data/shows" || exit 1
+cd "$data" || exit 1
+[ -d fixtures ] || cp -r "$share/fixtures" . 2>/dev/null
+exec "$here/../lib/cuedmx/@TOOL@" "$@"
