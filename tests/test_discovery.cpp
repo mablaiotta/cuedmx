@@ -392,6 +392,18 @@ struct Udp {
     uint16_t port = 0;
 };
 
+// El anunciador actualiza sus contadores en su hilo DESPUÉS de enviar: haber recibido la respuesta no garantiza
+// que el contador ya esté al día. Espera acotada; si nunca se cumple, la prueba falla igual.
+template <typename Pred>
+bool eventually(Pred pred, std::chrono::milliseconds limit = 5000ms) {
+    const auto deadline = std::chrono::steady_clock::now() + limit;
+    while (!pred()) {
+        if (std::chrono::steady_clock::now() >= deadline) return false;
+        std::this_thread::sleep_for(5ms);
+    }
+    return true;
+}
+
 DiscoveryAnnouncer::Options loopback_options(uint16_t beacon_to) {
     DiscoveryAnnouncer::Options o;
     o.udp_port = 0;  // puertos efímeros: no choca con un CueDMX real ni con otras pruebas
@@ -421,7 +433,7 @@ void test_announcer_beacon_probe_and_show_update() {
     std::string reply;
     for (int i = 0; i < 20 && reply.empty(); ++i) reply = listener.recv_text(100);
     CHECK(parse_ok(reply).find("name")->as_string() == "CueDMX");
-    CHECK(ann.stats().probes_answered >= 1);
+    CHECK(eventually([&] { return ann.stats().probes_answered >= 1; }));
 
     // 3) Datagramas que no son consultas se ignoran (no hay eco ni caída).
     const std::string noise = "basura";
@@ -455,7 +467,9 @@ void test_announcer_mdns_unicast_query() {
     const auto q = make_query({"_cuesuite", "_tcp", "local"}, 12);
     client.send_to(ann.mdns_port(), q.data(), q.size());
     std::vector<uint8_t> resp;
-    for (int i = 0; i < 20 && resp.empty(); ++i) {
+    // Plazo por reloj, no por número de datagramas: las balizas intercaladas no acortan la espera.
+    const auto deadline = std::chrono::steady_clock::now() + 5s;
+    while (resp.empty() && std::chrono::steady_clock::now() < deadline) {
         // El socket de pruebas también recibe balizas JSON; solo interesa el paquete DNS (id repetido).
         const auto b = client.recv(100);
         if (b.size() > 12 && b[0] == 0x12 && b[1] == 0x34) resp = b;
@@ -465,7 +479,7 @@ void test_announcer_mdns_unicast_query() {
         const auto recs = decode_response(resp);
         CHECK(find_rec(recs, 12) && find_rec(recs, 33) && find_rec(recs, 16));
     }
-    CHECK(ann.stats().mdns_answered >= 1);
+    CHECK(eventually([&] { return ann.stats().mdns_answered >= 1; }));
     ann.stop();
 }
 
